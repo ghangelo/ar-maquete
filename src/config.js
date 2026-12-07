@@ -15,11 +15,12 @@ export const MAP_CONFIG = {
   paperAspectRatio: null,
 
   /**
-   * Fracao da largura do target ocupada pela area interna do mapa.
-   * 281 / 297 alinha o relevo 3D dentro da moldura A4 de Layout_A4_Maringa_AR.
-   * Use 1.0 para folha sem margens.
+   * Fracao da largura do target ocupada pela area interna do mapa e deslocamento
+   * (x, y) do centro do mapa em relacao ao centro da folha A4 (unidades da largura do target).
+   * Layout_A4_Maringa_AR: mapa em x=78.2569mm, w=210.743mm (centro 183.6284mm vs 148.5mm).
    */
-  mapWidthFraction: 281 / 297,
+  mapWidthFraction: 210.743 / 297,
+  mapOffset: [(78.2569 + 210.743 / 2 - 148.5) / 297, 0],
 
   /** Subdivisao da malha (100x100 = 20k triangulos, mantem FPS alto para o tracking optico). */
   meshSegments: 100,

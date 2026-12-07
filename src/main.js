@@ -234,6 +234,13 @@ async function launchWebAR(heightMap, heightMapSize, aspectRatio) {
     lightDir: MAP_CONFIG.lightDir,
   });
   reliefMesh.scale.setScalar(MAP_CONFIG.mapWidthFraction ?? 1);
+  if (Array.isArray(MAP_CONFIG.mapOffset)) {
+    reliefMesh.position.set(
+      MAP_CONFIG.mapOffset[0] || 0,
+      MAP_CONFIG.mapOffset[1] || 0,
+      0
+    );
+  }
   activeMaterial = reliefMesh.material;
 
   const syncVideoUvTransform = () => {
