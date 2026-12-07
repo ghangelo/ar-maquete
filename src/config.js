@@ -45,6 +45,6 @@ export const MAP_CONFIG = {
     filterMinCF: 0.001,
     filterBeta: 1000,
     warmupTolerance: 1,
-    missTolerance: 25,
+    missTolerance: 50,
   },
 };
