@@ -240,6 +240,8 @@ async function launchWebAR(heightMap, heightMapSize, aspectRatio) {
     elevationScale: Number.parseFloat(ui.elevationSlider.value),
     shadeStrength: Number.parseFloat(ui.shadeSlider.value),
     lightDir: MAP_CONFIG.lightDir,
+    baseDepth: MAP_CONFIG.baseDepth,
+    baseColor: MAP_CONFIG.baseColor,
   });
   reliefMesh.scale.setScalar(MAP_CONFIG.mapWidthFraction ?? 1);
   if (Array.isArray(MAP_CONFIG.mapOffset)) {

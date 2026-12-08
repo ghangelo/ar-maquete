@@ -196,6 +196,8 @@ export function startPreviewMode({
     elevationScale: config.elevationScale,
     shadeStrength: config.shadeStrength,
     lightDir: config.lightDir,
+    baseDepth: config.baseDepth,
+    baseColor: config.baseColor,
   });
   reliefScene.add(reliefMesh);
 

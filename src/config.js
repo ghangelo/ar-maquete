@@ -3,7 +3,7 @@
  */
 export const MAP_CONFIG = {
   /** Versao exibida na tela para conferir se o GitHub Pages ja publicou. Atualize a cada push. */
-  appVersion: '2026-12-08 11:15',
+  appVersion: '2026-12-08 11:32',
 
   /** Arquivo .mind pre-compilado com a imagem da carta impressa. */
   mindTargetSrc: './assets/carta.mind',
@@ -33,6 +33,14 @@ export const MAP_CONFIG = {
 
   /** Intensidade inicial do sombreamento direcional (hillshade). */
   shadeStrength: 1.0,
+
+  /**
+   * Base solida: paredes laterais do terreno ate -baseDepth (unidades da largura da carta;
+   * 0 desliga). baseColor em RGB 0..1. Como o terreno minimo fica em z=0, a base afunda
+   * baseDepth abaixo da folha.
+   */
+  baseDepth: 0.04,
+  baseColor: [0.72, 0.66, 0.55],
 
   /** Direcao solar cartografica (noroeste) no espaco local da carta. */
   lightDir: [-0.55, 0.55, 0.63],
