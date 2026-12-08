@@ -2,6 +2,9 @@
  * Configuracao da carta topografica e parametros do relevo 3D.
  */
 export const MAP_CONFIG = {
+  /** Versao exibida na tela para conferir se o GitHub Pages ja publicou. Atualize a cada push. */
+  appVersion: '2026-12-08 09:02',
+
   /** Arquivo .mind pre-compilado com a imagem da carta impressa. */
   mindTargetSrc: './assets/carta.mind',
 
@@ -35,12 +38,12 @@ export const MAP_CONFIG = {
   lightDir: [-0.55, 0.55, 0.63],
 
   /**
-   * Resolucao da camera. 640x480 e o que o MindAR espera: menos pixels para decodificar e subir
-   * como textura a cada quadro, o que libera a GPU para o rastreamento (FPS baixo faz perder a carta).
+   * Resolucao da camera. 1280x720 da textura nitida sobre o relevo e foco melhor em A4 distante;
+   * se o FPS cair em celulares fracos, volte para 960x540 ou 640x480.
    */
   cameraIdealResolution: {
-    width: 640,
-    height: 480,
+    width: 1280,
+    height: 720,
   },
 
   /**

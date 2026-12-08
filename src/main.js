@@ -21,7 +21,9 @@ const ui = {
   previewActions: document.getElementById('preview-actions'),
   penToggleBtn: document.getElementById('btn-pen-toggle'),
   clearDrawBtn: document.getElementById('btn-clear-draw'),
+  version: document.getElementById('app-version'),
 };
+ui.version.textContent = `v${MAP_CONFIG.appVersion}`;
 
 let activeMaterial = null;
 let previewSession = null;
@@ -208,7 +210,9 @@ async function launchWebAR(heightMap, heightMapSize, aspectRatio) {
     if (caps?.focusMode?.includes('continuous')) {
       track
         .applyConstraints({ advanced: [{ focusMode: 'continuous' }] })
-        .catch(() => {});
+        .catch((e) => console.warn('Foco continuo nao aplicado:', e));
+    } else {
+      console.warn('Camera sem foco continuo controlavel; modos:', caps?.focusMode);
     }
 
     window.addEventListener(
