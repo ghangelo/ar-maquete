@@ -42,61 +42,20 @@
         </div>
       </section>
 
-      <aside id="hud" class="hud" hidden aria-label="Controles de visualizacao">
-        <div class="hud-top">
-          <div class="status-pill" aria-live="polite">
-            <span id="status-dot" class="status-dot" data-state="searching"></span>
-            <span id="status-text">Aponte para a carta</span>
-          </div>
-
-          <div id="preview-actions" class="preview-actions" hidden>
-            <button
-              id="btn-pen-toggle"
-              type="button"
-              class="btn-chip"
-              aria-pressed="false"
-            >
-              Caneta
-            </button>
-            <button id="btn-clear-draw" type="button" class="btn-chip">
-              Limpar
-            </button>
-            <button id="btn-retry-ar" type="button" class="btn-chip">
-              AR
-            </button>
-          </div>
+      <div id="hud" class="hud" hidden>
+        <div class="status-pill" aria-live="polite">
+          <span id="status-dot" class="status-dot" data-state="searching"></span>
+          <span id="status-text">Aponte para a carta</span>
         </div>
 
-        <div class="hud-sliders">
-          <label class="slider-group" for="elevation-slider">
-            <span class="slider-label">
-              Relevo <output id="elevation-value">0.28</output>
-            </span>
-            <input
-              id="elevation-slider"
-              type="range"
-              min="0"
-              max="0.60"
-              step="0.01"
-              value="0.28"
-            />
-          </label>
-
-          <label class="slider-group" for="shade-slider">
-            <span class="slider-label">
-              Sombra <output id="shade-value">1.00</output>
-            </span>
-            <input
-              id="shade-slider"
-              type="range"
-              min="0"
-              max="1.80"
-              step="0.05"
-              value="1.00"
-            />
-          </label>
+        <div id="preview-actions" class="preview-actions" hidden>
+          <button id="btn-pen-toggle" type="button" class="btn-chip" aria-pressed="false">
+            Caneta
+          </button>
+          <button id="btn-clear-draw" type="button" class="btn-chip">Limpar</button>
+          <button id="btn-retry-ar" type="button" class="btn-chip">Usar câmera</button>
         </div>
-      </aside>
+      </div>
       <div id="app-version" class="app-version" aria-hidden="true"></div>
     </main>
 

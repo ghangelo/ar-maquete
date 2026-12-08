@@ -14,10 +14,6 @@ const ui = {
   hud: document.getElementById('hud'),
   statusDot: document.getElementById('status-dot'),
   statusText: document.getElementById('status-text'),
-  elevationSlider: document.getElementById('elevation-slider'),
-  elevationValue: document.getElementById('elevation-value'),
-  shadeSlider: document.getElementById('shade-slider'),
-  shadeValue: document.getElementById('shade-value'),
   previewActions: document.getElementById('preview-actions'),
   penToggleBtn: document.getElementById('btn-pen-toggle'),
   clearDrawBtn: document.getElementById('btn-clear-draw'),
@@ -25,7 +21,6 @@ const ui = {
 };
 ui.version.textContent = `v${MAP_CONFIG.appVersion}`;
 
-let activeMaterial = null;
 let previewSession = null;
 let arSession = null;
 
@@ -66,30 +61,6 @@ function loadHeightmap(url) {
   });
 }
 
-function wireHudControls() {
-  ui.elevationSlider.value = String(MAP_CONFIG.elevationScale);
-  ui.elevationValue.textContent = MAP_CONFIG.elevationScale.toFixed(2);
-
-  ui.shadeSlider.value = String(MAP_CONFIG.shadeStrength);
-  ui.shadeValue.textContent = MAP_CONFIG.shadeStrength.toFixed(2);
-
-  ui.elevationSlider.addEventListener('input', () => {
-    const val = Number.parseFloat(ui.elevationSlider.value);
-    ui.elevationValue.textContent = val.toFixed(2);
-    if (activeMaterial) {
-      activeMaterial.uniforms.uElevationScale.value = val;
-    }
-  });
-
-  ui.shadeSlider.addEventListener('input', () => {
-    const val = Number.parseFloat(ui.shadeSlider.value);
-    ui.shadeValue.textContent = val.toFixed(2);
-    if (activeMaterial) {
-      activeMaterial.uniforms.uShadeStrength.value = val;
-    }
-  });
-}
-
 async function launchPreview(heightMap, heightMapSize, aspectRatio) {
   setLoadingState({
     title: 'Iniciando Modo Preview 3D',
@@ -105,19 +76,13 @@ async function launchPreview(heightMap, heightMapSize, aspectRatio) {
     heightMap,
     heightMapSize,
     aspectRatio,
-    config: {
-      ...MAP_CONFIG,
-      elevationScale: Number.parseFloat(ui.elevationSlider.value),
-      shadeStrength: Number.parseFloat(ui.shadeSlider.value),
-    },
+    config: MAP_CONFIG,
     onReady: () => {
       hideLoadingScreen();
       setTrackingStatus('preview', 'Modo Preview 3D');
       ui.previewActions.hidden = false;
     },
   });
-
-  activeMaterial = previewSession.material;
 
   // onclick (e nao addEventListener) para nao empilhar handlers se o preview reiniciar.
   let penEnabled = false;
@@ -237,8 +202,8 @@ async function launchWebAR(heightMap, heightMapSize, aspectRatio) {
     heightMapSize,
     aspectRatio,
     segments: MAP_CONFIG.meshSegments,
-    elevationScale: Number.parseFloat(ui.elevationSlider.value),
-    shadeStrength: Number.parseFloat(ui.shadeSlider.value),
+    elevationScale: MAP_CONFIG.elevationScale,
+    shadeStrength: MAP_CONFIG.shadeStrength,
     lightDir: MAP_CONFIG.lightDir,
     baseDepth: MAP_CONFIG.baseDepth,
     baseColor: MAP_CONFIG.baseColor,
@@ -251,8 +216,6 @@ async function launchWebAR(heightMap, heightMapSize, aspectRatio) {
       0
     );
   }
-  activeMaterial = reliefMesh.material;
-
   const syncVideoUvTransform = () => {
     if (!video) return;
     const containerRect = ui.container.getBoundingClientRect();
@@ -291,8 +254,6 @@ async function launchWebAR(heightMap, heightMapSize, aspectRatio) {
 }
 
 async function init() {
-  wireHudControls();
-
   setLoadingState({
     title: 'Carregando modelo digital de elevacao',
     message: 'Lendo heightmap da carta topografica...',

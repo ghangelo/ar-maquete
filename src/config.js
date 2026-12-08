@@ -3,7 +3,7 @@
  */
 export const MAP_CONFIG = {
   /** Versao exibida na tela para conferir se o GitHub Pages ja publicou. Atualize a cada push. */
-  appVersion: '2026-12-08 11:32',
+  appVersion: '2026-12-08 11:46',
 
   /** Arquivo .mind pre-compilado com a imagem da carta impressa. */
   mindTargetSrc: './assets/carta.mind',
