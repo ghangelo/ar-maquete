@@ -45,7 +45,8 @@ void main() {
 
   vec4 camColor = texture2D(uCameraTex, videoUv);
 
-  vec2 texel = 1.0 / max(uHeightMapSize, vec2(1.0));
+  // Passo de 2 texels: o heightmap e 8-bit, e com 1 texel a diferenca vira degraus no hillshade.
+  vec2 texel = 2.0 / max(uHeightMapSize, vec2(1.0));
   float hL = texture2D(uHeightMap, vUv - vec2(texel.x, 0.0)).r;
   float hR = texture2D(uHeightMap, vUv + vec2(texel.x, 0.0)).r;
   float hD = texture2D(uHeightMap, vUv - vec2(0.0, texel.y)).r;

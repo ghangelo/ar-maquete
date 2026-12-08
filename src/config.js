@@ -22,8 +22,8 @@ export const MAP_CONFIG = {
   mapWidthFraction: 210.743 / 297,
   mapOffset: [(78.2569 + 210.743 / 2 - 148.5) / 297, 0],
 
-  /** Subdivisao da malha (100x100 = 20k triangulos, mantem FPS alto para o tracking optico). */
-  meshSegments: 100,
+  /** Subdivisao da malha (150x150 = 45k triangulos); o heightmap tem ~800 px, 100 perdia detalhe. */
+  meshSegments: 150,
 
   /** Exagero vertical inicial em unidades relativas a largura da carta (1.0 = largura). */
   elevationScale: 0.28,
@@ -34,17 +34,24 @@ export const MAP_CONFIG = {
   /** Direcao solar cartografica (noroeste) no espaco local da carta. */
   lightDir: [-0.55, 0.55, 0.63],
 
-  /** Resolucao equilibrada para manter nitidez acima de 480p sem derrubar o FPS do tracking. */
+  /**
+   * Resolucao da camera. 640x480 e o que o MindAR espera: menos pixels para decodificar e subir
+   * como textura a cada quadro, o que libera a GPU para o rastreamento (FPS baixo faz perder a carta).
+   */
   cameraIdealResolution: {
-    width: 960,
-    height: 540,
+    width: 640,
+    height: 480,
   },
 
-  /** Filtro e tolerancias do MindAR para trava rapida e menos perda ao movimentar o celular. */
+  /**
+   * Filtro e tolerancias do MindAR. filterMinCF/filterBeta sao os padroes da biblioteca.
+   * missTolerance: quadros que o modelo fica parado depois de perder a carta (padrao 5);
+   * 50 dava a impressao de modelo travado.
+   */
   mindarFilter: {
     filterMinCF: 0.001,
     filterBeta: 1000,
-    warmupTolerance: 1,
-    missTolerance: 50,
+    warmupTolerance: 3,
+    missTolerance: 12,
   },
 };

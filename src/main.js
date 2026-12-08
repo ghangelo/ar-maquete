@@ -25,6 +25,7 @@ const ui = {
 
 let activeMaterial = null;
 let previewSession = null;
+let arSession = null;
 
 function setLoadingState({
   title,
@@ -116,17 +117,18 @@ async function launchPreview(heightMap, heightMapSize, aspectRatio) {
 
   activeMaterial = previewSession.material;
 
+  // onclick (e nao addEventListener) para nao empilhar handlers se o preview reiniciar.
   let penEnabled = false;
-  ui.penToggleBtn.addEventListener('click', () => {
+  ui.penToggleBtn.onclick = () => {
     penEnabled = !penEnabled;
     previewSession.setDrawMode(penEnabled);
     ui.penToggleBtn.setAttribute('aria-pressed', String(penEnabled));
     ui.penToggleBtn.textContent = penEnabled ? 'Girar mapa' : 'Caneta';
-  });
+  };
 
-  ui.clearDrawBtn.addEventListener('click', () => {
+  ui.clearDrawBtn.onclick = () => {
     previewSession.clearDrawings();
-  });
+  };
 }
 
 async function checkMindTargetExists(url) {
@@ -184,8 +186,10 @@ async function launchWebAR(heightMap, heightMapSize, aspectRatio) {
     ...MAP_CONFIG.mindarFilter,
   });
 
+  arSession = mindarThree;
   const { renderer, scene, camera } = mindarThree;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+  // Pixel ratio 1: o render disputa a GPU com o TensorFlow.js do rastreamento.
+  renderer.setPixelRatio(1);
   renderer.setClearColor(0x000000, 0);
 
   await withPreferredCameraConstraints(MAP_CONFIG.cameraIdealResolution, () =>
@@ -342,6 +346,11 @@ async function init() {
       await launchWebAR(heightMap, heightMapSize, aspectRatio);
     } catch (err) {
       console.error('Erro ao iniciar WebAR:', err);
+      // Libera camera e canvas da tentativa que falhou, senao cada "tentar de novo" empilha outra.
+      try {
+        await arSession?.stop();
+      } catch {}
+      arSession = null;
       const detail = err?.message ? ` (${err.message})` : '';
       setLoadingState({
         title: 'Nao foi possivel acessar a camera',
