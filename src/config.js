@@ -3,7 +3,7 @@
  */
 export const MAP_CONFIG = {
   /** Versao exibida na tela para conferir se o GitHub Pages ja publicou. Atualize a cada push. */
-  appVersion: '2026-12-08 11:46',
+  appVersion: '2026-12-08 20:43',
 
   /** Arquivo .mind pre-compilado com a imagem da carta impressa. */
   mindTargetSrc: './assets/carta.mind',
@@ -20,10 +20,10 @@ export const MAP_CONFIG = {
   /**
    * Fracao da largura do target ocupada pela area interna do mapa e deslocamento
    * (x, y) do centro do mapa em relacao ao centro da folha A4 (unidades da largura do target).
-   * Layout_A4_Maringa_AR: mapa em x=78.2569mm, w=210.743mm (centro 183.6284mm vs 148.5mm).
+   * Layout_A4_Maringa_AR: mapa em x=82.383mm, w=200.6931mm (centro 182.7296mm vs 148.5mm).
    */
-  mapWidthFraction: 210.743 / 297,
-  mapOffset: [(78.2569 + 210.743 / 2 - 148.5) / 297, 0],
+  mapWidthFraction: 200.6931 / 297,
+  mapOffset: [(82.383 + 200.6931 / 2 - 148.5) / 297, 0],
 
   /** Subdivisao da malha (150x150 = 45k triangulos); o heightmap tem ~800 px, 100 perdia detalhe. */
   meshSegments: 150,
