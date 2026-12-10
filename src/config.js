@@ -3,7 +3,7 @@
  */
 export const MAP_CONFIG = {
   /** Versao exibida na tela para conferir se o GitHub Pages ja publicou. Atualize a cada push. */
-  appVersion: '2026-12-08 20:43',
+  appVersion: '2026-12-10 09:45',
 
   /** Arquivo .mind pre-compilado com a imagem da carta impressa. */
   mindTargetSrc: './assets/carta.mind',
@@ -13,9 +13,10 @@ export const MAP_CONFIG = {
 
   /**
    * Proporcao fisica (altura / largura) do papel impresso.
-   * null = detectar automaticamente a partir das dimensoes do heightmap.
+   * Aqui: altura / largura da moldura do mapa no layout (194,63 / 200,69 mm); o heightmap
+   * (800x760, 0,95) cobre a mesma area e e esticado ate essa proporcao. null = usar a do heightmap.
    */
-  paperAspectRatio: null,
+  paperAspectRatio: 194.63 / 200.6931,
 
   /**
    * Fracao da largura do target ocupada pela area interna do mapa e deslocamento
@@ -29,7 +30,7 @@ export const MAP_CONFIG = {
   meshSegments: 150,
 
   /** Exagero vertical inicial em unidades relativas a largura da carta (1.0 = largura). */
-  elevationScale: 0.28,
+  elevationScale: 0.2,
 
   /** Intensidade inicial do sombreamento direcional (hillshade). */
   shadeStrength: 1.0,
@@ -39,8 +40,8 @@ export const MAP_CONFIG = {
    * 0 desliga). baseColor em RGB 0..1. Como o terreno minimo fica em z=0, a base afunda
    * baseDepth abaixo da folha.
    */
-  baseDepth: 0.04,
-  baseColor: [0.72, 0.66, 0.55],
+  baseDepth: 0.025,
+  baseColor: [0.8, 0.74, 0.62],
 
   /** Direcao solar cartografica (noroeste) no espaco local da carta. */
   lightDir: [-0.55, 0.55, 0.63],
@@ -55,13 +56,14 @@ export const MAP_CONFIG = {
   },
 
   /**
-   * Filtro e tolerancias do MindAR. filterMinCF/filterBeta sao os padroes da biblioteca.
+   * Filtro e tolerancias do MindAR. filterMinCF/filterBeta acima dos padroes (0.001/1000) para reduzir o atraso do modelo em movimento;
+   * se o modelo tremer parado, baixe filterMinCF.
    * missTolerance: quadros que o modelo fica parado depois de perder a carta (padrao 5);
    * 50 dava a impressao de modelo travado.
    */
   mindarFilter: {
-    filterMinCF: 0.001,
-    filterBeta: 1000,
+    filterMinCF: 0.005,
+    filterBeta: 3000,
     warmupTolerance: 3,
     missTolerance: 12,
   },
