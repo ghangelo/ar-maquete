@@ -116,6 +116,7 @@ async function withPreferredCameraConstraints(resolution, fn) {
         ? {
             width: { ideal: resolution.width },
             height: { ideal: resolution.height },
+            frameRate: { ideal: 30 },
             ...constraints.video,
           }
         : constraints?.video;
@@ -172,11 +173,16 @@ async function launchWebAR(heightMap, heightMapSize, aspectRatio) {
 
     const track = video.srcObject?.getVideoTracks?.()[0];
     const caps = track?.getCapabilities?.();
-    if (caps?.focusMode?.includes('continuous')) {
+    // Foco, exposicao e balanco de branco continuos, so o que a camera aceitar.
+    const advanced = ['focusMode', 'exposureMode', 'whiteBalanceMode']
+      .filter((k) => caps?.[k]?.includes('continuous'))
+      .map((k) => ({ [k]: 'continuous' }));
+    if (advanced.length) {
       track
-        .applyConstraints({ advanced: [{ focusMode: 'continuous' }] })
-        .catch((e) => console.warn('Foco continuo nao aplicado:', e));
-    } else {
+        .applyConstraints({ advanced })
+        .catch((e) => console.warn('Ajustes continuos da camera nao aplicados:', e));
+    }
+    if (!caps?.focusMode?.includes('continuous')) {
       console.warn('Camera sem foco continuo controlavel; modos:', caps?.focusMode);
     }
 

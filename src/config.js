@@ -3,7 +3,7 @@
  */
 export const MAP_CONFIG = {
   /** Versao exibida na tela para conferir se o GitHub Pages ja publicou. Atualize a cada push. */
-  appVersion: '2026-12-10 09:45',
+  appVersion: '2026-12-10 09:49',
 
   /** Arquivo .mind pre-compilado com a imagem da carta impressa. */
   mindTargetSrc: './assets/carta.mind',
@@ -47,12 +47,12 @@ export const MAP_CONFIG = {
   lightDir: [-0.55, 0.55, 0.63],
 
   /**
-   * Resolucao da camera. 640x480 e o que o MindAR espera: em simulacao, resolucao maior nao
-   * melhorou o rastreio e custa mais por quadro. O que importa e o foco (25-40 cm da folha).
+   * Resolucao da camera. 1280x720 deixa o relevo (que usa o video como textura) mais nitido.
+   * Em simulacao nao melhorou o rastreio e custa mais por quadro: se travar, volte a 640x480.
    */
   cameraIdealResolution: {
-    width: 640,
-    height: 480,
+    width: 1280,
+    height: 720,
   },
 
   /**
